@@ -1,0 +1,33 @@
+# Environment variables and secrets
+.env
+.env.*
+!**/.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+*.db
+
+# Node and frontend builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# OS and editor files
+.DS_Store
+.vscode/
+.idea/
+*.log
+
+# Test and coverage outputs
+.coverage
+htmlcov/
+coverage/
+
+# Temporary patch directories
+*-patch/
