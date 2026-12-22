@@ -361,3 +361,11 @@ instrument records in this demonstration are synthetic.
 ### 5. Data Quality and Intelligent Alerts
 
 ![Data Quality and Alerts](assets/screenshots/05-data-quality-alerts.png)
+## Engineering quality and case study
+
+- [System architecture](docs/ARCHITECTURE.md)
+- [Data quality and alert behavior](docs/DATA_QUALITY_AND_ALERTS.md)
+- [API integration testing](docs/INTEGRATION_TESTING.md)
+- [Technical case study and synthetic demonstration results](docs/CASE_STUDY.md)
+
+The repository includes automated backend unit/API tests and a frontend production build check. GitHub Actions runs both checks on pushes and pull requests to `main`.
