@@ -342,3 +342,31 @@ This repository is a portfolio project. Before accepting external contributions 
 
 **Author:** Aishwaryaa Shree Muralitharan
 **Project:** OptiTrack — Optical Test Data Quality & Drift Monitoring Platform
+
+---
+
+## Dashboard Screenshots
+
+OptiTrack includes five connected workspaces for engineering
+measurement intelligence. All displayed measurements and
+instrument records in this demonstration are synthetic.
+
+### 1. Measurement Overview
+
+![OptiTrack Overview](assets/screenshots/01-overview.png)
+
+### 2. Gauge R&R — Measurement System Analysis
+
+![Gauge R&R](assets/screenshots/02-gauge-rr.png)
+
+### 3. Station Correlation and Agreement
+
+![Station Comparison](assets/screenshots/03-station-comparison.png)
+
+### 4. Instrument Calibration Management
+
+![Calibration Management](assets/screenshots/04-calibration.png)
+
+### 5. Data Quality and Intelligent Alerts
+
+![Data Quality and Alerts](assets/screenshots/05-data-quality-alerts.png)
