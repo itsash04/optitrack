@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   Activity, AlertTriangle, ArrowDownRight, ArrowUpRight, Bell, CheckCircle2,
   ArrowLeftRight, CalendarDays, ChevronDown, CircleHelp, Database, Gauge, Layers3, RefreshCw, ScanLine,
@@ -9,10 +9,10 @@ import {
   Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { api, type Capability, type ControlChart, type Drift, type Measurement, type Station, type Summary } from './api';
-import GaugeRRPage from './GaugeRRPage';
-import StationComparisonPage from './StationComparisonPage';
-import CalibrationPage from './CalibrationPage';
-import DataQualityPage from './DataQualityPage';
+const GaugeRRPage = lazy(() => import('./GaugeRRPage'));
+const StationComparisonPage = lazy(() => import('./StationComparisonPage'));
+const CalibrationPage = lazy(() => import('./CalibrationPage'));
+const DataQualityPage = lazy(() => import('./DataQualityPage'));
 
 const DEFAULT_METRIC = 'optical_alignment';
 const fmt = (value: number | undefined, digits = 3) => value == null || !Number.isFinite(value) ? '—' : value.toFixed(digits);
@@ -141,7 +141,7 @@ export default function App() {
     </aside>
 
     <main className={`main-content ${activeView !== 'overview' ? 'gauge-rr-main' : ''}`} id="overview">
-      {activeView === 'gauge-rr' ? <GaugeRRPage /> : activeView === 'station-comparison' ? <StationComparisonPage /> : activeView === 'calibration' ? <CalibrationPage /> : activeView === 'data-quality' ? <DataQualityPage /> : <>
+      {activeView !== 'overview' ? <Suspense fallback={<div role="status" style={{ padding: 32 }}>Loading workspace…</div>}>{activeView === 'gauge-rr' ? <GaugeRRPage /> : activeView === 'station-comparison' ? <StationComparisonPage /> : activeView === 'calibration' ? <CalibrationPage /> : <DataQualityPage />}</Suspense> : <>
       <header className="topbar">
         <div><div className="breadcrumb">Workspace <span>/</span> Overview</div><div className="page-title">Measurement overview</div></div>
         <div className="topbar-actions"><span className="environment-tag"><span className="online-dot" />LOCAL ENVIRONMENT</span><button className="icon-button" aria-label="Refresh dashboard" onClick={() => void loadDashboard(true)} disabled={refreshing}><RefreshCw size={16} className={refreshing ? 'spin' : ''} /></button><div className="avatar">A</div></div>
