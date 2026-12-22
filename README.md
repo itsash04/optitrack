@@ -311,15 +311,6 @@ The following values describe the included demonstration datasets and are provid
 - The demo calibration records and certificate references are fictional and must not be represented as real certifications.
 - Authentication, authorization, and production deployment hardening should be added before exposing the API or dashboard beyond a trusted local development environment.
 - Process specifications and alert thresholds are demonstration values. They must be reviewed and configured for a real use case.
-
-## Screenshots
-
-Add current screenshots of the Overview, Gauge R&R, Station Comparison, Calibration, and Data Quality & Alerts pages here. Store them in a repository folder such as `docs/screenshots/` and reference them with relative Markdown paths, for example:
-
-```markdown
-![OptiTrack overview](docs/screenshots/overview.png)
-```
-
 ## Roadmap
 
 - [x] Multi-station measurement ingestion and PostgreSQL persistence
